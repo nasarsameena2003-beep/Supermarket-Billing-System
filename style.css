@@ -1,0 +1,423 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f6f8;
+    color: #222;
+}
+
+/* Header */
+
+header {
+    background: linear-gradient(135deg, #176b3a, #249653);
+    color: white;
+    padding: 20px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.15);
+}
+
+header h1 {
+    font-size: 28px;
+    margin-bottom: 5px;
+}
+
+header p {
+    opacity: 0.9;
+}
+
+.date-box {
+    background: rgba(255,255,255,0.15);
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+/* Main */
+
+.container {
+    width: 90%;
+    max-width: 1400px;
+    margin: 30px auto;
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 25px;
+}
+
+/* Sections */
+
+.products-section,
+.billing-section {
+    background: white;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+}
+
+.section-title,
+.bill-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.section-title h2,
+.bill-header h2 {
+    color: #176b3a;
+}
+
+#searchProduct {
+    width: 220px;
+    padding: 11px;
+    border: 1px solid #ddd;
+    border-radius: 7px;
+    outline: none;
+}
+
+#searchProduct:focus {
+    border-color: #249653;
+}
+
+/* Product Grid */
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    max-height: 650px;
+    overflow-y: auto;
+    padding: 5px;
+}
+
+.product-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 18px;
+    transition: 0.2s;
+    background: #fff;
+}
+
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.product-icon {
+    font-size: 40px;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.product-card h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.product-price {
+    color: #176b3a;
+    font-weight: bold;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.add-btn {
+    width: 100%;
+    border: none;
+    padding: 10px;
+    background: #176b3a;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.add-btn:hover {
+    background: #0e512a;
+}
+
+/* Buttons */
+
+.clear-btn {
+    border: none;
+    background: #dc3545;
+    color: white;
+    padding: 9px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.clear-btn:hover {
+    background: #b52a37;
+}
+
+/* Table */
+
+.table-container {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th {
+    background: #176b3a;
+    color: white;
+    padding: 12px 8px;
+}
+
+td {
+    padding: 11px 8px;
+    border-bottom: 1px solid #eee;
+    text-align: center;
+}
+
+td:first-child {
+    text-align: left;
+}
+
+.quantity-control {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+}
+
+.quantity-control button {
+    width: 25px;
+    height: 25px;
+    border: none;
+    border-radius: 4px;
+    background: #176b3a;
+    color: white;
+    cursor: pointer;
+}
+
+.remove-btn {
+    background: #dc3545;
+    color: white;
+    border: none;
+    padding: 6px 9px;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+.empty-cart {
+    text-align: center !important;
+    padding: 30px;
+    color: #888;
+}
+
+/* Summary */
+
+.summary {
+    margin-top: 20px;
+    background: #f8f9fa;
+    padding: 18px;
+    border-radius: 8px;
+}
+
+.summary-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 0;
+}
+
+.summary-row input {
+    width: 80px;
+    padding: 7px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+}
+
+.total-row {
+    border-top: 2px solid #ddd;
+    margin-top: 10px;
+    padding-top: 15px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 22px;
+    color: #176b3a;
+}
+
+/* Customer */
+
+.customer-section {
+    margin-top: 20px;
+}
+
+.customer-section h3 {
+    margin-bottom: 12px;
+    color: #176b3a;
+}
+
+.customer-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.customer-inputs input {
+    padding: 11px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+/* Payment */
+
+.payment-section {
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.payment-section select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.print-btn {
+    margin-left: auto;
+    padding: 11px 18px;
+    background: #176b3a;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.print-btn:hover {
+    background: #0e512a;
+}
+
+/* Receipt */
+
+.receipt {
+    display: none;
+}
+
+/* Responsive */
+
+@media (max-width: 900px) {
+
+    .container {
+        grid-template-columns: 1fr;
+    }
+
+    .product-grid {
+        max-height: none;
+    }
+}
+
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .section-title,
+    .bill-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    #searchProduct {
+        width: 100%;
+    }
+
+    .product-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .customer-inputs {
+        grid-template-columns: 1fr;
+    }
+
+    .payment-section {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .print-btn {
+        margin-left: 0;
+    }
+}
+
+/* Print */
+
+@media print {
+
+    body * {
+        visibility: hidden;
+    }
+
+    .receipt,
+    .receipt * {
+        visibility: visible;
+    }
+
+    .receipt {
+        display: block;
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 80mm;
+        padding: 10px;
+        background: white;
+        color: black;
+        font-family: "Courier New", monospace;
+        font-size: 12px;
+    }
+
+    .receipt-header {
+        text-align: center;
+    }
+
+    .receipt h2 {
+        margin-bottom: 5px;
+    }
+
+    .receipt table {
+        font-size: 11px;
+    }
+
+    .receipt th {
+        background: white;
+        color: black;
+        border-bottom: 1px solid black;
+    }
+
+    .receipt td {
+        padding: 5px 2px;
+        border-bottom: none;
+    }
+
+    .receipt-total p {
+        display: flex;
+        justify-content: space-between;
+        margin: 5px 0;
+    }
+
+    .receipt-grand-total {
+        font-weight: bold;
+        font-size: 14px;
+    }
+
+    .thank-you {
+        text-align: center;
+        margin-top: 10px;
+    }
+}

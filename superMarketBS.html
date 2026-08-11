@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Supermarket Billing System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div>
+        <h1>🛒 SuperMart</h1>
+        <p>Supermarket Billing System</p>
+    </div>
+    <div class="date-box">
+        <span id="currentDate"></span>
+    </div>
+</header>
+
+<main class="container">
+
+    <!-- Product Section -->
+    <section class="products-section">
+        <div class="section-title">
+            <h2>Products</h2>
+            <input
+                type="text"
+                id="searchProduct"
+                placeholder="🔍 Search products..."
+                oninput="displayProducts()"
+            >
+        </div>
+
+        <div id="productList" class="product-grid"></div>
+    </section>
+
+    <!-- Bill Section -->
+    <section class="billing-section">
+
+        <div class="bill-header">
+            <div>
+                <h2>Current Bill</h2>
+                <p>Invoice No: <strong id="invoiceNumber"></strong></p>
+            </div>
+            <button class="clear-btn" onclick="clearCart()">Clear Bill</button>
+        </div>
+
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Qty</th>
+                        <th>Total</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody id="cartTable">
+                    <tr>
+                        <td colspan="5" class="empty-cart">
+                            No products added
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Bill Summary -->
+        <div class="summary">
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <strong id="subtotal">Rs. 0.00</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Discount (%)</span>
+                <input
+                    type="number"
+                    id="discount"
+                    value="0"
+                    min="0"
+                    max="100"
+                    onchange="calculateTotal()"
+                >
+            </div>
+
+            <div class="summary-row">
+                <span>Discount Amount</span>
+                <strong id="discountAmount">Rs. 0.00</strong>
+            </div>
+
+            <div class="summary-row">
+                <span>Tax (%)</span>
+                <input
+                    type="number"
+                    id="tax"
+                    value="0"
+                    min="0"
+                    max="100"
+                    onchange="calculateTotal()"
+                >
+            </div>
+
+            <div class="summary-row">
+                <span>Tax Amount</span>
+                <strong id="taxAmount">Rs. 0.00</strong>
+            </div>
+
+            <div class="total-row">
+                <span>Grand Total</span>
+                <strong id="grandTotal">Rs. 0.00</strong>
+            </div>
+
+        </div>
+
+        <!-- Customer Details -->
+        <div class="customer-section">
+            <h3>Customer Details</h3>
+
+            <div class="customer-inputs">
+                <input
+                    type="text"
+                    id="customerName"
+                    placeholder="Customer Name"
+                >
+
+                <input
+                    type="text"
+                    id="customerPhone"
+                    placeholder="Phone Number"
+                >
+            </div>
+        </div>
+
+        <!-- Payment -->
+        <div class="payment-section">
+            <label for="paymentMethod">Payment Method</label>
+
+            <select id="paymentMethod">
+                <option value="Cash">Cash</option>
+                <option value="Card">Card</option>
+                <option value="Online">Online Payment</option>
+            </select>
+
+            <button class="print-btn" onclick="printReceipt()">
+                🖨 Print Receipt
+            </button>
+        </div>
+
+    </section>
+
+</main>
+
+<!-- Receipt -->
+<div id="receipt" class="receipt">
+
+    <div class="receipt-header">
+        <h2>SUPER MART</h2>
+        <p>Supermarket Billing System</p>
+        <p>Invoice: <span id="receiptInvoice"></span></p>
+        <p id="receiptDate"></p>
+    </div>
+
+    <hr>
+
+    <div class="customer-receipt">
+        <p>Customer: <span id="receiptCustomer"></span></p>
+        <p>Phone: <span id="receiptPhone"></span></p>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Item</th>
+                <th>Qty</th>
+                <th>Amount</th>
+            </tr>
+        </thead>
+
+        <tbody id="receiptItems"></tbody>
+    </table>
+
+    <hr>
+
+    <div class="receipt-total">
+        <p>
+            <span>Subtotal:</span>
+            <span id="receiptSubtotal"></span>
+        </p>
+
+        <p>
+            <span>Discount:</span>
+            <span id="receiptDiscount"></span>
+        </p>
+
+        <p>
+            <span>Tax:</span>
+            <span id="receiptTax"></span>
+        </p>
+
+        <p class="receipt-grand-total">
+            <span>Grand Total:</span>
+            <span id="receiptGrandTotal"></span>
+        </p>
+
+        <p>
+            <span>Payment:</span>
+            <span id="receiptPayment"></span>
+        </p>
+    </div>
+
+    <hr>
+
+    <p class="thank-you">
+        Thank you for shopping with us!
+    </p>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
